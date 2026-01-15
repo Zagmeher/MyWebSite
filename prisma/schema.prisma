@@ -1,0 +1,58 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  nome      String   @db.VarChar(100)
+  email     String   @unique @db.VarChar(255)
+  password  String   @db.VarChar(255)
+  admin     Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("utenti")
+}
+
+model Portfolio {
+  id          Int      @id @default(autoincrement())
+  titolo      String   @db.VarChar(200)
+  descrizione String   @db.Text
+  immagine    String   @db.VarChar(500)
+  link        String?  @db.VarChar(500)
+  ordine      Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("portfolio")
+}
+
+model Competenza {
+  id        Int      @id @default(autoincrement())
+  titolo    String   @db.VarChar(100)
+  valore    Int      @default(0)
+  ordine    Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("competenze")
+}
+
+model Messaggio {
+  id        Int      @id @default(autoincrement())
+  nome      String   @db.VarChar(100)
+  email     String   @db.VarChar(255)
+  messaggio String   @db.Text
+  letto     Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("messaggi")
+}
